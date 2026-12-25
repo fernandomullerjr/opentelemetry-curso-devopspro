@@ -1,0 +1,380 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Arquitetura do laboratório OpenTelemetry",
+    "locale": "pt-BR",
+    "output": "arquitetura.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/fernandomullerjr/opentelemetry-curso-devopspro",
+      "revision": "a99980560aeaf2a462964965259163fd4dfb1cac"
+    },
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Visualização"
+        },
+        "backend": {
+          "label": "Microsserviço"
+        },
+        "database": {
+          "label": "Armazenamento"
+        },
+        "messagebus": {
+          "label": "Coleta"
+        },
+        "external": {
+          "label": "Usuário"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "aluno",
+      "type": "external",
+      "label": "Aluno",
+      "sublabel": "curl ou navegador",
+      "sources": [
+        {
+          "path": "app-telemetria/teste_request.http",
+          "line": 2,
+          "end_line": 5
+        }
+      ]
+    },
+    {
+      "id": "app-a",
+      "type": "backend",
+      "label": "app-a",
+      "href": "fluxo-requisicao.html",
+      "sublabel": "FastAPI :8000",
+      "detail": "Erro simulado 5%, latência de até 100 ms. Chama app-b e depois app-c.",
+      "sources": [
+        {
+          "path": "app-telemetria/compose.yaml",
+          "line": 2,
+          "end_line": 18
+        }
+      ]
+    },
+    {
+      "id": "app-b",
+      "type": "backend",
+      "label": "app-b",
+      "sublabel": "FastAPI :8001",
+      "detail": "Erro simulado 10%, latência de até 150 ms. Chama app-c.",
+      "sources": [
+        {
+          "path": "app-telemetria/compose.yaml",
+          "line": 20,
+          "end_line": 35
+        }
+      ]
+    },
+    {
+      "id": "app-c",
+      "type": "backend",
+      "label": "app-c",
+      "sublabel": "FastAPI :8002",
+      "detail": "Erro simulado 15%, latência de até 200 ms. Fim da cadeia.",
+      "sources": [
+        {
+          "path": "app-telemetria/compose.yaml",
+          "line": 37,
+          "end_line": 51
+        }
+      ]
+    },
+    {
+      "id": "collector",
+      "type": "messagebus",
+      "label": "OTel Collector",
+      "sublabel": "Recebe, agrupa e exporta",
+      "detail": "Receiver OTLP (HTTP 4318, gRPC 4317), processor batch e exporters por sinal. Todos os pipelines também usam o exporter debug.",
+      "sources": [
+        {
+          "path": "app-telemetria/.docker/collector.yaml",
+          "line": 1,
+          "end_line": 38
+        }
+      ]
+    },
+    {
+      "id": "jaeger",
+      "type": "database",
+      "label": "Jaeger",
+      "sublabel": "Traces :16686",
+      "sources": [
+        {
+          "path": "app-telemetria/compose.yaml",
+          "line": 54,
+          "end_line": 66
+        }
+      ]
+    },
+    {
+      "id": "prometheus",
+      "type": "database",
+      "label": "Prometheus",
+      "sublabel": "Métricas :9090",
+      "sources": [
+        {
+          "path": "app-telemetria/compose.yaml",
+          "line": 69,
+          "end_line": 82
+        }
+      ]
+    },
+    {
+      "id": "loki",
+      "type": "database",
+      "label": "Loki",
+      "sublabel": "Logs :3100",
+      "sources": [
+        {
+          "path": "app-telemetria/compose.yaml",
+          "line": 84,
+          "end_line": 90
+        }
+      ]
+    },
+    {
+      "id": "grafana",
+      "type": "frontend",
+      "label": "Grafana",
+      "sublabel": "Painéis :3000",
+      "detail": "Datasources Loki, Jaeger e Prometheus provisionados na inicialização. Prometheus é o padrão.",
+      "sources": [
+        {
+          "path": "app-telemetria/compose.yaml",
+          "line": 92,
+          "end_line": 145
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Microsserviços (mesmo código, src/)",
+      "wraps": [
+        "app-a",
+        "app-b",
+        "app-c"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Armazenamento por sinal",
+      "wraps": [
+        "jaeger",
+        "prometheus",
+        "loki"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "req",
+      "from": "aluno",
+      "to": "app-a",
+      "label": "POST /process",
+      "variant": "emphasis",
+      "citations": [
+        {
+          "path": "app-telemetria/src/app.py",
+          "line": 55,
+          "end_line": 56
+        }
+      ]
+    },
+    {
+      "id": "a-b",
+      "from": "app-a",
+      "to": "app-b",
+      "label": "1º POST",
+      "variant": "emphasis",
+      "citations": [
+        {
+          "path": "app-telemetria/compose.yaml",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "id": "b-c",
+      "from": "app-b",
+      "to": "app-c",
+      "label": "POST",
+      "variant": "emphasis",
+      "citations": [
+        {
+          "path": "app-telemetria/compose.yaml",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "id": "a-c",
+      "from": "app-a",
+      "to": "app-c",
+      "label": "2º POST",
+      "detail": "Existe só no Docker Compose. No Kubernetes, app-a chama apenas app-b.",
+      "citations": [
+        {
+          "path": "app-telemetria/compose.yaml",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "id": "a-o",
+      "from": "app-a",
+      "to": "collector",
+      "label": "OTLP",
+      "variant": "dashed",
+      "citations": [
+        {
+          "path": "app-telemetria/compose.yaml",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "id": "b-o",
+      "from": "app-b",
+      "to": "collector",
+      "label": "OTLP",
+      "variant": "dashed",
+      "citations": [
+        {
+          "path": "app-telemetria/compose.yaml",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "id": "c-o",
+      "from": "app-c",
+      "to": "collector",
+      "label": "OTLP",
+      "variant": "dashed",
+      "citations": [
+        {
+          "path": "app-telemetria/compose.yaml",
+          "line": 47
+        }
+      ]
+    },
+    {
+      "id": "o-j",
+      "from": "collector",
+      "to": "jaeger",
+      "label": "Traces",
+      "citations": [
+        {
+          "path": "app-telemetria/.docker/collector.yaml",
+          "line": 27,
+          "end_line": 30
+        }
+      ]
+    },
+    {
+      "id": "p-o",
+      "from": "prometheus",
+      "to": "collector",
+      "label": "Scrape :8889",
+      "detail": "O Prometheus busca as métricas no Collector a cada 15 s.",
+      "citations": [
+        {
+          "path": "app-telemetria/.docker/prometheus.yaml",
+          "line": 6,
+          "end_line": 9
+        }
+      ]
+    },
+    {
+      "id": "o-l",
+      "from": "collector",
+      "to": "loki",
+      "label": "Logs",
+      "citations": [
+        {
+          "path": "app-telemetria/.docker/collector.yaml",
+          "line": 35,
+          "end_line": 38
+        }
+      ]
+    },
+    {
+      "id": "g-j",
+      "from": "grafana",
+      "to": "jaeger",
+      "label": "Consulta",
+      "citations": [
+        {
+          "path": "app-telemetria/compose.yaml",
+          "line": 115,
+          "end_line": 119
+        }
+      ]
+    },
+    {
+      "id": "g-p",
+      "from": "grafana",
+      "to": "prometheus",
+      "label": "Consulta",
+      "citations": [
+        {
+          "path": "app-telemetria/compose.yaml",
+          "line": 125,
+          "end_line": 129
+        }
+      ]
+    },
+    {
+      "id": "g-l",
+      "from": "grafana",
+      "to": "loki",
+      "label": "Consulta",
+      "citations": [
+        {
+          "path": "app-telemetria/compose.yaml",
+          "line": 106,
+          "end_line": 110
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Uma imagem, três serviços",
+      "items": [
+        "APP_NAME e APP_URL_DESTINO definem o papel de cada app.",
+        "APP_ERRORS e APP_LATENCY simulam falhas e lentidão."
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "Três sinais, um destino",
+      "items": [
+        "Traces, métricas e logs saem por OTLP HTTP na porta 4318.",
+        "O Prometheus busca as métricas; o Collector não as envia."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "No Kubernetes",
+      "items": [
+        "A cadeia é linear: app-a, app-b e app-c.",
+        "O Collector sobe via Helm com k8s/values.yaml."
+      ]
+    }
+  ]
+}

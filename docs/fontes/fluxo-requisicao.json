@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "O caminho de um POST /process",
+    "locale": "pt-BR",
+    "output": "fluxo-requisicao.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/fernandomullerjr/opentelemetry-curso-devopspro",
+      "revision": "a99980560aeaf2a462964965259163fd4dfb1cac"
+    },
+    "parentHref": "arquitetura.html",
+    "legend": {
+      "entries": {
+        "dashed": {
+          "label": "telemetria"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "cliente",
+      "type": "external",
+      "label": "Cliente",
+      "sublabel": "envia []",
+      "sources": [
+        {
+          "path": "app-telemetria/teste_request.http",
+          "line": 2,
+          "end_line": 5
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "type": "backend",
+      "label": "app-a",
+      "sublabel": "inicia o trace",
+      "sources": [
+        {
+          "path": "app-telemetria/src/app.py",
+          "line": 94,
+          "end_line": 96
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "type": "backend",
+      "label": "app-b",
+      "sublabel": "intermediário",
+      "sources": [
+        {
+          "path": "app-telemetria/compose.yaml",
+          "line": 20,
+          "end_line": 31
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "type": "backend",
+      "label": "app-c",
+      "sublabel": "fim da cadeia",
+      "sources": [
+        {
+          "path": "app-telemetria/compose.yaml",
+          "line": 37,
+          "end_line": 47
+        }
+      ]
+    },
+    {
+      "id": "o",
+      "type": "messagebus",
+      "label": "Collector",
+      "sublabel": "OTLP :4318",
+      "sources": [
+        {
+          "path": "app-telemetria/.docker/collector.yaml",
+          "line": 1,
+          "end_line": 7
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": 165,
+      "to": 430,
+      "label": "Sucesso"
+    },
+    {
+      "from": 450,
+      "to": 560,
+      "label": "Se app-c falhar na chamada de app-b"
+    },
+    {
+      "from": 580,
+      "to": 690,
+      "label": "Telemetria de cada serviço"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "from": "cliente",
+      "to": "a",
+      "y": 195,
+      "label": "POST /process",
+      "variant": "emphasis",
+      "citations": [
+        {
+          "path": "app-telemetria/src/app.py",
+          "line": 55,
+          "end_line": 56
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "from": "a",
+      "to": "b",
+      "y": 225,
+      "label": "POST + traceparent",
+      "variant": "emphasis",
+      "citations": [
+        {
+          "path": "app-telemetria/src/app.py",
+          "line": 211,
+          "end_line": 224
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "from": "b",
+      "to": "c",
+      "y": 255,
+      "label": "POST + traceparent",
+      "variant": "emphasis",
+      "citations": [
+        {
+          "path": "app-telemetria/src/app.py",
+          "line": 211,
+          "end_line": 224
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "from": "c",
+      "to": "b",
+      "y": 285,
+      "label": "200 [a, b, c]",
+      "variant": "return",
+      "citations": [
+        {
+          "path": "app-telemetria/src/app.py",
+          "line": 294
+        }
+      ]
+    },
+    {
+      "id": "m5",
+      "from": "b",
+      "to": "a",
+      "y": 315,
+      "label": "200 [a, b, c]",
+      "variant": "return",
+      "citations": [
+        {
+          "path": "app-telemetria/src/app.py",
+          "line": 228,
+          "end_line": 229
+        }
+      ]
+    },
+    {
+      "id": "m6",
+      "from": "a",
+      "to": "c",
+      "y": 345,
+      "label": "POST + traceparent",
+      "variant": "emphasis",
+      "citations": [
+        {
+          "path": "app-telemetria/compose.yaml",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "id": "m7",
+      "from": "c",
+      "to": "a",
+      "y": 375,
+      "label": "200 [a, b, c, c]",
+      "variant": "return",
+      "citations": [
+        {
+          "path": "app-telemetria/src/app.py",
+          "line": 228,
+          "end_line": 229
+        }
+      ]
+    },
+    {
+      "id": "m8",
+      "from": "a",
+      "to": "cliente",
+      "y": 405,
+      "label": "200 [a, b, c, c]",
+      "variant": "return",
+      "citations": [
+        {
+          "path": "app-telemetria/src/app.py",
+          "line": 294
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "from": "c",
+      "to": "b",
+      "y": 480,
+      "label": "500 simulado",
+      "variant": "return",
+      "citations": [
+        {
+          "path": "app-telemetria/src/app.py",
+          "line": 147,
+          "end_line": 179
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "from": "b",
+      "to": "a",
+      "y": 510,
+      "label": "502",
+      "variant": "return",
+      "citations": [
+        {
+          "path": "app-telemetria/src/app.py",
+          "line": 241,
+          "end_line": 255
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "from": "a",
+      "to": "cliente",
+      "y": 540,
+      "label": "502",
+      "variant": "return",
+      "citations": [
+        {
+          "path": "app-telemetria/src/app.py",
+          "line": 241,
+          "end_line": 255
+        }
+      ]
+    },
+    {
+      "id": "t1",
+      "from": "a",
+      "to": "o",
+      "y": 610,
+      "label": "OTLP: 3 sinais",
+      "variant": "dashed",
+      "citations": [
+        {
+          "path": "app-telemetria/src/otel/tracing.py",
+          "line": 61,
+          "end_line": 70
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "from": "b",
+      "to": "o",
+      "y": 640,
+      "label": "OTLP: 3 sinais",
+      "variant": "dashed",
+      "citations": [
+        {
+          "path": "app-telemetria/src/otel/metrics.py",
+          "line": 32,
+          "end_line": 39
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "from": "c",
+      "to": "o",
+      "y": 670,
+      "label": "OTLP: 3 sinais",
+      "variant": "dashed",
+      "citations": [
+        {
+          "path": "app-telemetria/src/otel/logs.py",
+          "line": 36,
+          "end_line": 41
+        }
+      ]
+    }
+  ],
+  "activations": [
+    {
+      "participant": "a",
+      "from": 195,
+      "to": 405
+    },
+    {
+      "participant": "b",
+      "from": 225,
+      "to": 315
+    },
+    {
+      "participant": "c",
+      "from": 255,
+      "to": 285
+    },
+    {
+      "participant": "c",
+      "from": 345,
+      "to": 375
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Um trace, vários spans",
+      "items": [
+        "Cada app abre process-request e um send-request por destino.",
+        "traceparent liga os spans dos três serviços."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Falhas",
+      "items": [
+        "Qualquer app pode sortear um erro 500.",
+        "Quem recebe resposta diferente de 200 devolve 502.",
+        "Timeout (5 s) ou falha de conexão devolve 400."
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "Quando a telemetria sai",
+      "items": [
+        "Spans saem em lote e métricas a cada 1 s.",
+        "Cada log é enviado na hora em que é emitido."
+      ]
+    }
+  ]
+}

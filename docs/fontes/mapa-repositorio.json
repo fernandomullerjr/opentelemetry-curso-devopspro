@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "Mapa do repositório do curso",
+    "locale": "pt-BR",
+    "output": "mapa-repositorio.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/fernandomullerjr/opentelemetry-curso-devopspro",
+      "revision": "a99980560aeaf2a462964965259163fd4dfb1cac"
+    }
+  },
+  "layout": {
+    "direction": "right"
+  },
+  "nodes": [
+    {
+      "id": "root",
+      "label": "opentelemetry-curso-devopspro",
+      "sublabel": "Aulas e laboratório",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "aulas",
+      "label": "aulas/",
+      "parent": "root",
+      "sublabel": "Anotações por módulo"
+    },
+    {
+      "id": "l1",
+      "label": "001-Introducao",
+      "parent": "aulas",
+      "sublabel": "Métricas",
+      "sources": [
+        {
+          "path": "aulas/001-Introducao/002-O-que-sao-metricas.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "label": "002-Instrumentando-Trace",
+      "parent": "aulas",
+      "sublabel": "Spans, Jaeger e propagação",
+      "sources": [
+        {
+          "path": "aulas/002-Instrumentando-Trace/003-Conceitos-basicos-de-Tracing.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "label": "003-Instrumentando-Logs",
+      "parent": "aulas",
+      "sublabel": "Níveis e correlação",
+      "sources": [
+        {
+          "path": "aulas/003-Instrumentando-Logs/002-O-que-eh-log.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "label": "004-OpenTelemetry-Collector",
+      "parent": "aulas",
+      "sublabel": "Docker, Kubernetes e tshoot",
+      "sources": [
+        {
+          "path": "aulas/004-OpenTelemetry-Collector/002-O-que-eh-OpenTelemetry-Collector.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "label": "app-telemetria/",
+      "parent": "root",
+      "sublabel": "Laboratório prático",
+      "sources": [
+        {
+          "path": "app-telemetria/README.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "src",
+      "label": "src/",
+      "parent": "app",
+      "sublabel": "Código Python",
+      "sources": [
+        {
+          "path": "app-telemetria/src/Dockerfile",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "apppy",
+      "label": "app.py",
+      "parent": "src",
+      "sublabel": "Rotas e simulações",
+      "sources": [
+        {
+          "path": "app-telemetria/src/app.py",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "config",
+      "label": "config.py",
+      "parent": "src",
+      "sublabel": "Variáveis de ambiente",
+      "sources": [
+        {
+          "path": "app-telemetria/src/config.py",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "otel",
+      "label": "otel/",
+      "parent": "src",
+      "sublabel": "tracing, metrics e logs",
+      "sources": [
+        {
+          "path": "app-telemetria/src/otel/tracing.py",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "id": "compose",
+      "label": "compose.yaml",
+      "parent": "app",
+      "sublabel": "Sobe tudo no Docker",
+      "sources": [
+        {
+          "path": "app-telemetria/compose.yaml",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "docker",
+      "label": ".docker/",
+      "parent": "app",
+      "sublabel": "Collector e Prometheus",
+      "sources": [
+        {
+          "path": "app-telemetria/.docker/collector.yaml",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "k8s",
+      "label": "k8s/",
+      "parent": "app",
+      "sublabel": "Execução no cluster"
+    },
+    {
+      "id": "kapp",
+      "label": "app/deploy.yaml",
+      "parent": "k8s",
+      "sublabel": "app-a, app-b e app-c",
+      "sources": [
+        {
+          "path": "app-telemetria/k8s/app/deploy.yaml",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "ktools",
+      "label": "tools/",
+      "parent": "k8s",
+      "sublabel": "Backends e Grafana",
+      "sources": [
+        {
+          "path": "app-telemetria/k8s/tools/deploy-grafana.yaml",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "kvalues",
+      "label": "values.yaml",
+      "parent": "k8s",
+      "sublabel": "Helm do Collector",
+      "sources": [
+        {
+          "path": "app-telemetria/k8s/values.yaml",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "conc",
+      "label": "conceitos-elementos-...-otel.md",
+      "parent": "root",
+      "sublabel": "Resumo de conceitos",
+      "sources": [
+        {
+          "path": "conceitos-elementos-detalhes-padrao-otel.md",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "rasc",
+      "label": "rascunho.md",
+      "parent": "root",
+      "sublabel": "Rascunho de estudo",
+      "sources": [
+        {
+          "path": "rascunho.md",
+          "line": 1
+        }
+      ]
+    }
+  ]
+}
