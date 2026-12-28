@@ -203,6 +203,16 @@
         {
           "path": "app-telemetria/compose.yaml",
           "line": 11
+        },
+        {
+          "path": "app-telemetria/src/app.py",
+          "line": 181,
+          "end_line": 195
+        },
+        {
+          "path": "app-telemetria/src/app.py",
+          "line": 219,
+          "end_line": 224
         }
       ]
     },
@@ -216,6 +226,16 @@
         {
           "path": "app-telemetria/compose.yaml",
           "line": 28
+        },
+        {
+          "path": "app-telemetria/src/app.py",
+          "line": 181,
+          "end_line": 195
+        },
+        {
+          "path": "app-telemetria/src/app.py",
+          "line": 219,
+          "end_line": 224
         }
       ]
     },
@@ -229,6 +249,16 @@
         {
           "path": "app-telemetria/compose.yaml",
           "line": 11
+        },
+        {
+          "path": "app-telemetria/src/app.py",
+          "line": 181,
+          "end_line": 195
+        },
+        {
+          "path": "app-telemetria/src/app.py",
+          "line": 219,
+          "end_line": 224
         }
       ]
     },

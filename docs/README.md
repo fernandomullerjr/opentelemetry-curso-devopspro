@@ -39,6 +39,22 @@ Um `POST /process` passa pelos serviços em sequência, e cada um acrescenta seu
 
 [Versão interativa](mapa-repositorio.html)
 
+## 4. One-Page de traces
+
+Para onde vão os traces que vejo no Grafana? O Collector envia os spans para o Jaeger. O Grafana consulta o Jaeger em outra porta. A página interativa mostra essas duas conexões e sugere onde começar a investigação quando a busca não retorna o trace.
+
+[Captura da página](traces.png) · [HTML interativo](traces.html) · [Fonte em Markdown](fontes/traces.archify.md)
+
+Depois de clonar o repositório, abra `docs/traces.html` no navegador e use **Play messages** para acompanhar a sequência. O exemplo representa a configuração no commit `a999805`. Não houve medição de tráfego.
+
+Para gerar a página novamente, use o [Archify 3.4.0](https://github.com/tt-a1i/archify/tree/61a8366a3cb50b2c6c69a0b9570adce324bcce15) a partir da raiz do laboratório. Substitua o caminho da CLI pelo da sua instalação.
+
+```bash
+node /caminho/para/archify/archify/bin/archify.mjs finalize explainer docs/fontes/traces.archify.md .archify/traces.html --repo-root . --json
+```
+
+[Licenças e créditos do Archify](licencas/archify/)
+
 ## Como atualizar
 
 Os arquivos em `fontes/` são a origem dos diagramas. Edite o JSON e, com o archify clonado e um Chrome ou Chromium instalado, rode a partir da raiz deste repositório (exemplo para a arquitetura):
