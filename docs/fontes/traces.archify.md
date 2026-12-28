@@ -9,6 +9,7 @@ O Collector envia os traces ao **Jaeger**. Quando você pesquisa um trace, o **G
 @meta locale=pt-BR style=clean repo_url=https://github.com/fernandomullerjr/opentelemetry-curso-devopspro repo_revision=a99980560aeaf2a462964965259163fd4dfb1cac
 @source envio title="Destino OTLP do app-a" path=app-telemetria/compose.yaml lines=9:14
 @source python title="Exportador HTTP da aplicação" path=app-telemetria/src/otel/tracing.py lines=22:30
+@source registro title="Criação e registro do exportador OTLP" path=app-telemetria/src/otel/tracing.py lines=59:76
 @source exportador title="Exportador e pipeline de traces" path=app-telemetria/.docker/collector.yaml lines=18:30
 @source consulta title="Fonte Jaeger no Grafana" path=app-telemetria/compose.yaml lines=115:121
 
@@ -27,7 +28,7 @@ O Collector envia os traces ao **Jaeger**. Quando você pesquisa um trace, o **G
 | jaeger | graf | Spans encontrados | return |
 
 @steps id=leitura
-| entrada | app-a | Envia os spans por HTTP para `/v1/traces`.[](source:python) | percurso | app |
+| entrada | app-a | O Python define o destino `/v1/traces`.[](source:python) O processador registrado no provedor envia os spans pelo exportador HTTP.[](source:registro) | percurso | app |
 | rota | Collector | O pipeline de traces inclui o exportador `otlp/jaeger`. | percurso | col |
 | destino | Jaeger | Recebe os spans e atende às buscas em outra porta. | percurso | jaeger |
 | busca | Grafana | Usa a fonte Jaeger para consultar o trace solicitado. | percurso | graf |
